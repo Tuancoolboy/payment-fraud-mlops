@@ -1,7 +1,11 @@
 import os
+import sys
+from pathlib import Path
 import pandas as pd
 import requests
 import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import location
 from src.features import PCA_COLUMNS
 

@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import joblib
 import pandas as pd
 import requests
+from streamlit.testing.v1 import AppTest
 from src.config import config, location
 from src.features import PCA_COLUMNS, RAW_COLUMNS
 
@@ -35,6 +36,10 @@ def main():
     checks['reject_invalid'] = session.post(f'{api}/predict', json={**payload, 'Amount': -1}, timeout=15).status_code == 422
     checks['metrics'] = 'fraud_http_requests_total' in session.get(f'{api}/metrics', timeout=15).text
     checks['streamlit'] = session.get('http://127.0.0.1:8501/_stcore/health', timeout=15).status_code == 200
+    streamlit_app = AppTest.from_file(str(location('app/streamlit_app.py'))).run(timeout=30)
+    checks['streamlit_render'] = not streamlit_app.exception and streamlit_app.title[0].value == 'Payment fraud risk demo'
+    streamlit_app.button[0].click().run(timeout=30)
+    checks['streamlit_predict'] = not streamlit_app.exception and bool(streamlit_app.metric) and streamlit_app.metric[0].label == 'Estimated fraud probability'
     checks['mlflow'] = session.get('http://127.0.0.1:5001/', timeout=15).status_code == 200
     checks['prometheus'] = session.get('http://127.0.0.1:9090/-/ready', timeout=15).status_code == 200
     targets = session.get('http://127.0.0.1:9090/api/v1/targets', timeout=15).json()['data']['activeTargets']
