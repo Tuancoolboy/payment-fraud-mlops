@@ -1,0 +1,36 @@
+services:
+  batch:
+    build: .
+    profiles: [batch]
+    volumes: ['.:/workspace', '.:${PWD}']
+    command: sh scripts/run_all.sh
+  mlflow:
+    build: .
+    volumes: ['.:/workspace', '.:${PWD}']
+    command: mlflow server --backend-store-uri sqlite:////workspace/mlflow.db --default-artifact-root file:///workspace/mlartifacts --host 0.0.0.0 --port 5000
+    ports: ['127.0.0.1:5001:5000']
+  api:
+    build: .
+    volumes: ['.:/workspace', '.:${PWD}']
+    environment:
+      MODEL_SOURCE: ${MODEL_SOURCE:-registry}
+    command: uvicorn src.serving.main:app --host 0.0.0.0 --port 8000
+    ports: ['127.0.0.1:8000:8000']
+  ui:
+    build: .
+    volumes: ['.:/workspace']
+    environment:
+      API_URL: http://api:8000
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    ports: ['127.0.0.1:8501:8501']
+    depends_on: [api]
+  prometheus:
+    image: prom/prometheus:v3.7.3
+    volumes: ['./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro']
+    ports: ['127.0.0.1:9090:9090']
+    depends_on: [api]
+  grafana:
+    image: grafana/grafana:12.2.1
+    volumes: ['./infra/grafana:/etc/grafana/provisioning:ro']
+    ports: ['127.0.0.1:3000:3000']
+    depends_on: [prometheus]

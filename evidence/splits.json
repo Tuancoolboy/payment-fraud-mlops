@@ -1,0 +1,23 @@
+{
+  "train": {
+    "rows": 199364,
+    "fraud": 384,
+    "fraud_rate": 0.0019261250777472363,
+    "time_min": 0.0,
+    "time_max": 132928.0
+  },
+  "validation": {
+    "rows": 42719,
+    "fraud": 56,
+    "fraud_rate": 0.0013108921088976803,
+    "time_min": 132929.0,
+    "time_max": 151327.0
+  },
+  "test": {
+    "rows": 42724,
+    "fraud": 52,
+    "fraud_rate": 0.0012171145023874169,
+    "time_min": 151328.0,
+    "time_max": 172792.0
+  }
+}

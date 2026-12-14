@@ -1,0 +1,103 @@
+{
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "seed": 42,
+  "split": "chronological 70/15/15",
+  "selection_metric": "validation average precision",
+  "threshold_metric": "validation F1",
+  "winner": "random_forest",
+  "threshold": 0.4869412044070513,
+  "validation": {
+    "pr_auc": 0.8507275443252911,
+    "roc_auc": 0.9757442882926323,
+    "brier": 0.0021053208725923048,
+    "precision": 0.9375,
+    "recall": 0.8035714285714286,
+    "f1": 0.8653846153846154,
+    "false_positives_per_1000_legitimate": 0.07031854299978904,
+    "confusion_matrix": [
+      [
+        42660,
+        3
+      ],
+      [
+        11,
+        45
+      ]
+    ]
+  },
+  "test": {
+    "pr_auc": 0.7669842517140099,
+    "roc_auc": 0.9691544716766174,
+    "brier": 0.0020507430579828254,
+    "precision": 0.8297872340425532,
+    "recall": 0.75,
+    "f1": 0.7878787878787878,
+    "false_positives_per_1000_legitimate": 0.18747656542932134,
+    "confusion_matrix": [
+      [
+        42664,
+        8
+      ],
+      [
+        13,
+        39
+      ]
+    ]
+  },
+  "benchmark": {
+    "dummy": {
+      "model": "dummy",
+      "run_id": "f078268383614444ae9e33a6b9b2774f",
+      "cv_pr_auc": 0.0015783524942650964,
+      "validation_pr_auc": 0.0013108921088976803,
+      "params": {},
+      "train_seconds": 5.08
+    },
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "run_id": "eea79224bc8c4eee96a9925b116e9e8b",
+      "cv_pr_auc": 0.7098579213345957,
+      "validation_pr_auc": 0.8184998766511894,
+      "params": {
+        "model__C": 0.1
+      },
+      "train_seconds": 9.56
+    },
+    "decision_tree": {
+      "model": "decision_tree",
+      "run_id": "92463c7a0dde48dc891e1661a83e581c",
+      "cv_pr_auc": 0.5163075228321595,
+      "validation_pr_auc": 0.3543210998249084,
+      "params": {
+        "model__max_depth": 8
+      },
+      "train_seconds": 28.88
+    },
+    "random_forest": {
+      "model": "random_forest",
+      "run_id": "5433fed1f64d4977a7594f8e23b91f8f",
+      "cv_pr_auc": 0.764462226222551,
+      "validation_pr_auc": 0.8507275443252911,
+      "params": {
+        "model__max_depth": 8
+      },
+      "train_seconds": 126.02
+    },
+    "xgboost": {
+      "model": "xgboost",
+      "run_id": "386bee911bbb4646853b58aa4cc3dfaf",
+      "cv_pr_auc": 0.7797990379183689,
+      "validation_pr_auc": 0.8178145964046942,
+      "params": {
+        "model__learning_rate": 0.1,
+        "model__max_depth": 5
+      },
+      "train_seconds": 17.01
+    }
+  },
+  "split_sizes": {
+    "train": 199364,
+    "validation": 42719,
+    "test": 42724
+  }
+}

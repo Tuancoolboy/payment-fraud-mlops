@@ -1,0 +1,46 @@
+{
+  "task": "predict next 5-minute transaction count using completed windows",
+  "split": {
+    "train_windows": 401,
+    "validation_windows": 86,
+    "test_windows": 86
+  },
+  "winner": "ridge",
+  "selection_metric": "validation MAE",
+  "models": {
+    "previous_window": {
+      "validation": {
+        "mae": 38.25581395348837,
+        "rmse": 48.93707397569174,
+        "r2": -0.2503286731768801
+      }
+    },
+    "mean_baseline": {
+      "validation": {
+        "mae": 261.73276112045454,
+        "rmse": 265.3665472277893,
+        "r2": -35.76550544306207
+      }
+    },
+    "ridge": {
+      "validation": {
+        "mae": 31.003960099182382,
+        "rmse": 39.83114079418633,
+        "r2": 0.171688513942441
+      }
+    },
+    "random_forest": {
+      "validation": {
+        "mae": 34.08121811928809,
+        "rmse": 48.139855290903384,
+        "r2": -0.20992306084983992
+      }
+    }
+  },
+  "test": {
+    "mae": 38.28354100759862,
+    "rmse": 50.80177142669473,
+    "r2": 0.7933560865593803
+  },
+  "limit": "Only about two days of data; this is a regression learning exercise, not a capacity forecast for MoMo."
+}

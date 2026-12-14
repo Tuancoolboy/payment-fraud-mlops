@@ -1,0 +1,20 @@
+{
+  "observed": {
+    "input_source": "replay",
+    "reference_rows": 5000,
+    "current_rows": 306,
+    "drifted_columns": 28,
+    "total_columns": 29,
+    "amount_drift_score": 0.1723945684574205,
+    "amount_test": "Wasserstein distance (normed)"
+  },
+  "simulated": {
+    "input_source": "replay",
+    "reference_rows": 5000,
+    "current_rows": 306,
+    "drifted_columns": 28,
+    "total_columns": 29,
+    "amount_drift_score": 0.259724891581293,
+    "amount_test": "Wasserstein distance (normed)"
+  }
+}

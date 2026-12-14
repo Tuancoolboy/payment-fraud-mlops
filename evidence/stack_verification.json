@@ -1,0 +1,19 @@
+{
+  "timestamp_utc": "2026-12-14T15:31:39.851451+00:00",
+  "model_version": "2",
+  "probability_parity_abs_error": 0.0,
+  "checks": {
+    "health": true,
+    "ready": true,
+    "predict": true,
+    "batch": true,
+    "reject_invalid": true,
+    "metrics": true,
+    "streamlit": true,
+    "mlflow": true,
+    "prometheus": true,
+    "prometheus_scrape": true,
+    "grafana": true,
+    "artifact_parity": true
+  }
+}

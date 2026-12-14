@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+data/
+artifacts/
+reports/
+logs/
+mlruns/
+mlartifacts/
+mlflow.db*
+*.pyc
+.env

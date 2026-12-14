@@ -1,0 +1,44 @@
+{
+  "task": "unsupervised transaction pattern grouping",
+  "fit_rows": 20000,
+  "n_clusters": 5,
+  "silhouette_sample": 0.028348873429625377,
+  "validation_clusters": [
+    {
+      "cluster": 0,
+      "transactions": 12081.0,
+      "frauds": 10.0,
+      "fraud_rate": 0.0008277460475126231,
+      "mean_amount": 82.00358910686201
+    },
+    {
+      "cluster": 1,
+      "transactions": 5213.0,
+      "frauds": 17.0,
+      "fraud_rate": 0.003261078074045655,
+      "mean_amount": 313.2017897563783
+    },
+    {
+      "cluster": 2,
+      "transactions": 9241.0,
+      "frauds": 1.0,
+      "fraud_rate": 0.00010821339681852613,
+      "mean_amount": 54.870760740179634
+    },
+    {
+      "cluster": 3,
+      "transactions": 6932.0,
+      "frauds": 0.0,
+      "fraud_rate": 0.0,
+      "mean_amount": 132.15849105597232
+    },
+    {
+      "cluster": 4,
+      "transactions": 9252.0,
+      "frauds": 28.0,
+      "fraud_rate": 0.0030263726761781237,
+      "mean_amount": 12.925804150453954
+    }
+  ],
+  "limit": "Class was never used in clustering. Fraud rates are post-hoc descriptions on a rare-label dataset, not cluster accuracy."
+}

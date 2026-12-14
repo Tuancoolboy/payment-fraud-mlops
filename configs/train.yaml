@@ -1,0 +1,7 @@
+seed: 42
+raw_csv: data/raw/creditcard.csv
+processed_dir: data/processed
+reports_dir: reports
+artifacts_dir: artifacts
+mlflow_db: mlflow.db
+registered_model: payment-fraud-risk

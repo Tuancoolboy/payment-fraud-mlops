@@ -1,0 +1,7 @@
+{
+  "model": "random_forest",
+  "background_rows": 20,
+  "explained_rows": 10,
+  "local_example_class": 1,
+  "note": "SHAP explains model output for anonymized features; it does not identify causes of fraud."
+}
