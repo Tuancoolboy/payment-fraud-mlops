@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1023">
+  <meta name="description" content="Payment fraud risk: a public dataset machine learning engineering demo.">
+  <title>Payment Risk Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Payment Risk Lab home"><span class="brand-mark">✦</span><span>payment<span class="brand-accent">risk</span><small>LAB</small></span></a>
+      <nav aria-label="Main navigation"><a href="#demo">Live demo</a><a href="#method">Method</a><a id="api-docs-link" href="https://payment-fraud-risk-api.onrender.com/docs" target="_blank" rel="noopener noreferrer">API docs ↗</a></nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> ML ENGINEERING PORTFOLIO · PUBLIC DATASET</div>
+          <h1>Find the signal.<br><em>Review the risk.</em></h1>
+          <p class="hero-description">An interactive fraud risk benchmark for anonymized card transactions. Explore how a model ranks examples for human review, and see the evidence behind every prediction.</p>
+          <div class="hero-actions"><a class="primary-link" href="#demo">Try a transaction <span aria-hidden="true">↗</span></a><a class="text-link" href="#method">How it works <span aria-hidden="true">→</span></a></div>
+          <div class="live-status" role="status" aria-live="polite"><span class="status-light" id="status-light"></span><span id="api-status">Checking model service…</span></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+          <div class="visual-core"><span>RISK<br>SIGNAL</span><strong>0.767</strong><small>TEST PR-AUC</small></div>
+          <span class="visual-tag tag-one">284,807 transactions</span><span class="visual-tag tag-two">Forward-time split</span>
+        </div>
+      </section>
+
+      <section class="metrics-strip" aria-label="Verified model results">
+        <div><span class="metric-icon">◎</span><strong>0.767</strong><small>Test PR-AUC</small></div>
+        <div><span class="metric-icon">↗</span><strong>82.98%</strong><small>Test precision</small></div>
+        <div><span class="metric-icon">◈</span><strong>75.00%</strong><small>Fraud recall</small></div>
+        <div><span class="metric-icon">◇</span><strong>8</strong><small>False alerts in test</small></div>
+      </section>
+
+      <section class="demo-section" id="demo">
+        <div class="section-heading"><div><span class="overline">01 / INTERACTIVE DEMO</span><h2>Explore a transaction</h2><p>Choose a held-out example, adjust its amount, and request a fresh score from the FastAPI model.</p></div><span class="section-decoration">↘</span></div>
+        <div class="demo-grid">
+          <div class="panel input-panel">
+            <div class="panel-heading"><span class="panel-index">INPUT / 01</span><span class="pill">Anonymized data</span></div>
+            <label for="sample-select">Choose an example</label>
+            <select id="sample-select" aria-describedby="sample-help"><option>Loading examples…</option></select>
+            <p class="field-help" id="sample-help">Examples come from the held-out test split; their labels appear with the result.</p>
+            <div class="field-row"><div><label for="amount-input">Transaction amount</label><p class="field-help">Change the amount to explore the model response.</p></div><div class="amount-control"><span aria-hidden="true">$</span><input id="amount-input" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div></div>
+            <details class="feature-details"><summary>View anonymized model inputs <span>28 PCA fields</span></summary><div id="feature-grid" class="feature-grid"></div></details>
+            <button type="button" id="predict-button" class="predict-button" disabled><span>Estimate fraud risk</span><span aria-hidden="true">→</span></button>
+            <p class="input-footnote">This is a research demonstration. A risk flag suggests review; it is not a payment decision.</p>
+          </div>
+          <div class="panel result-panel" aria-live="polite">
+            <div class="panel-heading"><span class="panel-index">MODEL OUTPUT / 02</span><span class="pill pill-purple" id="model-version">Version —</span></div>
+            <div class="result-body" id="result-body">
+              <div class="result-orbit"><span>✦</span></div>
+              <h3>Ready when you are.</h3><p>Select an example and run the model to see its estimated probability and review flag.</p>
+            </div>
+            <div class="result-footer"><span>Decision threshold</span><strong id="threshold-value">—</strong></div>
+          </div>
+        </div>
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+      </section>
+
+      <section class="method-section" id="method">
+        <div class="section-heading"><div><span class="overline">02 / BEHIND THE SCORE</span><h2>Built as a complete ML workflow</h2></div></div>
+        <div class="method-grid">
+          <article><span class="method-number">01</span><h3>Prepare</h3><p>PySpark validates 284,807 records, checks nulls and duplicates, and creates reproducible Parquet datasets.</p></article>
+          <article><span class="method-number">02</span><h3>Compare</h3><p>Five classifiers share forward-time cross-validation. Validation selects the model and threshold; later transactions stay held out.</p></article>
+          <article><span class="method-number">03</span><h3>Serve & observe</h3><p>MLflow versions the pipeline. FastAPI serves predictions; drift reports and service metrics make model behavior reviewable.</p></article>
+        </div>
+        <div class="context-note"><span class="context-symbol">i</span><p><strong>Context matters.</strong> The ULB/Worldline dataset uses anonymized PCA features from European card transactions. This demo is not trained on MoMo data and cannot score raw payment events without the original feature transform.</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>Payment Risk Lab · ML engineering portfolio</span><span>Research benchmark · Human review remains essential</span></footer>
+  </div>
+</body>
+</html>

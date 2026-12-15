@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "cleanUrls": true,
+  "rewrites": [
+    {"source": "/api/:path*", "destination": "https://payment-fraud-risk-api.onrender.com/:path*"}
+  ]
+}

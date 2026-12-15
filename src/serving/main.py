@@ -1,9 +1,11 @@
 import json
+import os
 import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from fastapi import FastAPI, HTTPException, Request, Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from pathlib import Path
 from src.config import ROOT
 from src.serving.predictor import Predictor
 from src.serving.schemas import Prediction, Transaction
@@ -48,9 +50,9 @@ def predictor(request: Request) -> Predictor:
 
 
 def log_predictions(transactions: list[Transaction], predictions: list[Prediction], inference_ms: float):
-    folder = ROOT / 'logs'
-    folder.mkdir(exist_ok=True)
-    with (folder / 'predictions.jsonl').open('a') as handle:
+    path = Path(os.getenv('PREDICTION_LOG_PATH', str(ROOT / 'logs' / 'predictions.jsonl')))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('a') as handle:
         for item, result in zip(transactions, predictions):
             handle.write(json.dumps({'timestamp': datetime.now(timezone.utc).isoformat(),
                                      'features': item.model_dump(),

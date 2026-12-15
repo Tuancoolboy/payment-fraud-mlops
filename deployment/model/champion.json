@@ -1,0 +1,7 @@
+{
+  "model": "random_forest",
+  "threshold": 0.4869412044070513,
+  "model_version": "2",
+  "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+  "exported_from_registry": true
+}

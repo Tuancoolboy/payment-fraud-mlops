@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: payment-fraud-risk-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-deploy.txt
+    startCommand: uvicorn src.serving.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: MODEL_SOURCE
+        value: local
+      - key: MODEL_ARTIFACT_DIR
+        value: deployment/model
+      - key: PREDICTION_LOG_PATH
+        value: /tmp/predictions.jsonl
