@@ -2,7 +2,7 @@
 
 - UI: <https://payment-fraud-risk.vercel.app> (Vercel project `payment-fraud-risk`, root directory `web`)
 - API: <https://payment-fraud-risk-api.onrender.com/docs> (Render service `payment-fraud-risk-api`, Singapore, free plan)
-- Source: <https://github.com/Tuancoolboy/payment-fraud-mlops> (`main` auto deploys both services)
+- Source: <https://github.com/Tuancoolboy/payment-fraud-mlops> (`main` is the deployment branch)
 
 The browser sends `GET /api/ready` and `POST /api/predict` to the Vercel site. The rewrite in `web/vercel.json` forwards these requests to Render, so the browser uses one origin. `web/examples.json` contains six fixed, anonymized examples from the held-out test split. Their labels are displayed for context after scoring. The demo lets visitors change `Amount`; the other features remain fixed because the dataset's PCA transform is unavailable for new raw transactions.
 
@@ -21,7 +21,7 @@ python -m scripts.export_deploy_model
 python -m scripts.export_deploy_examples
 ```
 
-`render.yaml` records the API service configuration. The Vercel project is connected to the same GitHub repo with `web` as its root directory. The Render service was created with equivalent settings and deploys on commits to `main`.
+`render.yaml` records the API service configuration. The Vercel project is connected to the same GitHub repo with `web` as its root directory and automatically deploys changes to `main`. The Render service was created with equivalent settings and its auto-deploy option is enabled. If a push does not trigger a Render build, deploy the current commit with `render deploys create srv-dcgdmj5bedkc73b2kovg --commit <commit-sha> --wait --confirm`.
 
 ## Verify
 
