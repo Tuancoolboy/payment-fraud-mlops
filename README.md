@@ -1,6 +1,6 @@
 # Payment Fraud Risk — ML Engineering Portfolio
 
-A new project that applies the ML engineering checklist and MoMo job requirements to **payment fraud detection**. The data is the public [ULB/Worldline credit-card benchmark](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), obtained from a [Hugging Face mirror](https://huggingface.co/datasets/David-Egea/Creditcard-fraud-detection). See [document.md](document.md) for the requirement mapping and dataset limits; the earlier churn design is archived in `docs/`.
+A project applying an ML engineering pipeline to **payment fraud detection**. The data is the public [ULB/Worldline credit-card benchmark](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), obtained from a [Hugging Face mirror](https://huggingface.co/datasets/David-Egea/Creditcard-fraud-detection). See [RUN_RESULTS.md](RUN_RESULTS.md) for the benchmark and [the limitations section](#portfolio-limits) for dataset limits.
 
 **Live demo:** [Vercel UI](https://payment-fraud-risk.vercel.app) · [FastAPI docs](https://payment-fraud-risk-api.onrender.com/docs) · [Deployment guide](DEPLOYMENT.md). The static UI sends requests through a Vercel rewrite to the Render API. The API serves a frozen export of the locally selected champion model.
 
