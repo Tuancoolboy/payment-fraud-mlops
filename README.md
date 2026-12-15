@@ -2,6 +2,8 @@
 
 A new project that applies the ML engineering checklist and MoMo job requirements to **payment fraud detection**. The data is the public [ULB/Worldline credit-card benchmark](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud), obtained from a [Hugging Face mirror](https://huggingface.co/datasets/David-Egea/Creditcard-fraud-detection). See [document.md](document.md) for the requirement mapping and dataset limits; the earlier churn design is archived in `docs/`.
 
+**Live demo:** [Vercel UI](https://payment-fraud-risk.vercel.app) · [FastAPI docs](https://payment-fraud-risk-api.onrender.com/docs) · [Deployment guide](DEPLOYMENT.md). The static UI sends requests through a Vercel rewrite to the Render API. The API serves a frozen export of the locally selected champion model.
+
 **Verified held-out result:** Random Forest PR-AUC **0.7670**, precision **0.8298**, recall **0.7500** on 42,724 later transactions. The split has 52 fraud cases in test; see [RUN_RESULTS.md](RUN_RESULTS.md) for the complete benchmark and limits.
 
 For an interview or CV demo, use the short walkthrough in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
@@ -15,7 +17,7 @@ GitHub Actions runs lightweight unit checks on pushes and pull requests. The ful
 ```text
 OpenML CSV → PySpark validation + Parquet → chronological train/validation/test
            → 3-fold forward-time CV over 5 classifiers → validation model/threshold selection
-           → held-out test → MLflow Registry → FastAPI + Streamlit
+           → held-out test → MLflow Registry → FastAPI + local Streamlit / Vercel demo
            → request metrics / drift reports / SHAP
 ```
 
